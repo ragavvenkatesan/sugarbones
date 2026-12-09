@@ -16,6 +16,7 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="fall" id="fall" aria-hidden="true"></div>
+<div class="score" id="score" aria-live="polite" hidden></div>
 
 <header class="nav">
   <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>Sugar Bones</span></a>
@@ -280,27 +281,67 @@
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 
-  // chaos layer: bones, skulls and disco balls fall like snow; clicks burst into more
+  // easter egg: a few disco balls, hearts, bones and skulls drift down.
+  // Swipe through disco balls and hearts to burst them into confetti; dodge the skulls.
   const fall = document.getElementById('fall');
-  const kinds = ['skull', 'bone', 'disco', 'bone', 'disco', 'heart'];
-  const drop = (x, y, burst) => {
+  const score = document.getElementById('score');
+  const kinds = ['disco', 'disco', 'disco', 'heart', 'heart', 'bone', 'skull', 'skull'];
+  const conf = { disco: ['#ffc53d', '#fff6c8', '#3cc8ff', '#8b3dff', '#ff2d2d'], heart: ['#ff2d2d'], bone: ['#f6f0e8'] };
+  let pts = 0, combo = 0;
+  const drop = () => {
     const k = kinds[Math.random() * kinds.length | 0];
-    const el = document.createElement('img'); el.src = `fx/${k}.svg`; el.alt = '';
-    const size = (k === 'bone' ? 30 : 22) + Math.random() * 26;
-    el.style.width = size + 'px';
-    el.style.left = (x ?? Math.random() * innerWidth) + 'px';
-    el.style.top = (y ?? -60) + 'px';
+    const el = document.createElement('img'); el.src = `fx/${k}.svg`; el.alt = ''; el.dataset.k = k;
+    el.style.width = ((k === 'bone' ? 40 : 34) + Math.random() * 22) + 'px';
+    el.style.left = (Math.random() * (innerWidth - 60)) + 'px';
+    el.style.top = '-70px';
     el.style.setProperty('--sway', (Math.random() * 160 - 80) + 'px');
-    el.style.setProperty('--spin', (Math.random() * 720 - 360) + 'deg');
-    if (burst) { el.className = 'pop'; el.style.setProperty('--dx', (Math.random() * 320 - 160) + 'px'); el.style.setProperty('--dy', (Math.random() * -260 - 40) + 'px'); }
-    else el.style.animationDuration = (9 + Math.random() * 10) + 's';
+    el.style.setProperty('--spin', (Math.random() * 540 - 270) + 'deg');
+    el.style.animationDuration = (12 + Math.random() * 8) + 's';
     fall.appendChild(el);
     el.addEventListener('animationend', () => el.remove());
   };
+  const burst = (x, y, k) => {
+    const n = k === 'disco' ? 26 : 16;
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('i');
+      c.className = 'bit' + (k === 'heart' ? ' bit--heart' : '');
+      const col = conf[k]; c.style.background = col[i % col.length];
+      if (k === 'heart') { c.style.background = 'none'; c.textContent = '\u2665'; c.style.color = i % 3 ? '#ff2d2d' : '#ffc53d'; }
+      const ang = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110;
+      c.style.left = x + 'px'; c.style.top = y + 'px';
+      c.style.setProperty('--dx', Math.cos(ang) * d + 'px');
+      c.style.setProperty('--dy', Math.sin(ang) * d - 30 + 'px');
+      c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      fall.appendChild(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  };
+  const show = (txt, bad) => {
+    score.hidden = false;
+    score.innerHTML = `<b>${pts}</b> ${txt}`;
+    score.classList.remove('bump', 'ouch'); void score.offsetWidth; score.classList.add(bad ? 'ouch' : 'bump');
+  };
+  const hit = (x, y) => {
+    for (const el of fall.querySelectorAll('img:not(.gone)')) {
+      const r = el.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+      const k = el.dataset.k, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      el.classList.add('gone');
+      if (k === 'skull') {
+        el.classList.add('cackle'); pts = Math.max(0, pts - 3); combo = 0;
+        const m = document.querySelector('main'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
+        show('ouch, a skull. Dodge those!', true);
+      } else {
+        el.remove(); burst(cx, cy, k); combo++; pts += (k === 'disco' ? 2 : 1) * Math.min(combo, 5);
+        show(combo > 2 ? `combo x${Math.min(combo, 5)}` : (k === 'disco' ? 'disco!' : k === 'heart' ? 'love it' : 'bone!'));
+      }
+    }
+  };
   if (!reduce) {
-    for (let i = 0; i < 10; i++) setTimeout(() => drop(), i * 500);
-    setInterval(() => { if (!document.hidden && fall.childElementCount < 28) drop(); }, 900);
-    addEventListener('pointerdown', e => { if (e.target.closest('a, button, input, video')) return; for (let i = 0; i < 12; i++) drop(e.clientX, e.clientY, true); });
+    for (let i = 0; i < 4; i++) setTimeout(drop, i * 1400);
+    setInterval(() => { if (!document.hidden && fall.querySelectorAll('img').length < 7) drop(); }, 2600);
+    addEventListener('pointermove', e => hit(e.clientX, e.clientY), { passive: true });
+    addEventListener('pointerdown', e => hit(e.clientX, e.clientY), { passive: true });
   }
 
   const join = document.getElementById('join');
