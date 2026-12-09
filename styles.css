@@ -262,7 +262,24 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .band { aspect-ratio: 4 / 3; }
   .stats b { font-size: 30px; }
 }
+/* chaos layer */
+.hang { position: absolute; top: 84px; z-index: 3; transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite; filter: drop-shadow(0 0 24px rgba(255,197,61,.6)); pointer-events: none; }
+.hang--a { left: 5%; width: clamp(60px, 8vw, 110px); }
+.hang--b { right: 7%; top: 120px; width: clamp(40px, 5vw, 70px); animation-duration: 2.6s; animation-delay: -1s; }
+@keyframes swing { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.fall { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.fall img { position: absolute; opacity: .85; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); animation: drop linear forwards; }
+@keyframes drop { to { transform: translate(var(--sway), calc(100vh + 140px)) rotate(var(--spin)); } }
+.fall img.pop { animation: pop 1.6s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes pop { 60% { opacity: 1; } to { transform: translate(var(--dx), calc(var(--dy) + 220px)) rotate(var(--spin)) scale(.6); opacity: 0; } }
+.orn { width: .5em; vertical-align: .55em; margin-right: .12em; display: inline-block; animation: wiggle 2.4s ease-in-out infinite; }
+.h2:hover .orn { animation-duration: .4s; }
+@keyframes wiggle { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg) translateY(-4px); } }
+.h2 { transition: transform .3s var(--ease); }
+.h2:hover { transform: rotate(-2deg) scale(1.03); }
+
 @media (prefers-reduced-motion: reduce) {
+  .fall { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
