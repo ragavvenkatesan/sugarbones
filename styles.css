@@ -446,3 +446,13 @@ main.shake { animation: shake .35s; }
 @media (max-width: 760px) { .band--rotate { aspect-ratio: 4 / 5; } }
 /* Music-video clips are landscape: show them whole, not cropped to vertical */
 .film__track video.wide, .film__vid.wide { aspect-ratio: 16 / 9; }
+/* GALLERY: funky frames, cycling through five styles */
+.film__track { padding-top: 16px; padding-bottom: 26px; gap: 22px; }
+.film__track > img, .film__track > video, .film__track > .film__vid { box-sizing: border-box; border: 5px solid var(--gold); box-shadow: 9px 9px 0 var(--hot); }
+.film__track > :nth-child(5n+2) { border: 5px solid transparent; background: conic-gradient(from 30deg, var(--hot), var(--gold), var(--blue), var(--purple), var(--hot)) border-box; box-shadow: none; border-radius: 34px 8px 34px 8px; }
+.film__track > :nth-child(5n+3) { border: 4px dashed var(--blue); box-shadow: -9px 9px 0 var(--gold); border-radius: 8px 40px 8px 40px; }
+.film__track > :nth-child(5n+4) { border: 7px double var(--gold); box-shadow: 0 0 0 4px var(--black), 0 0 0 7px var(--purple); }
+.film__track > :nth-child(5n+5) { border: 5px solid var(--hot); box-shadow: 0 0 0 4px var(--black), 0 0 0 8px var(--blue), 10px 12px 0 8px var(--gold); border-radius: 50px 50px 14px 14px; }
+.film__track > :nth-child(odd) { rotate: -1.2deg; }
+.film__track > :nth-child(even) { rotate: 1.2deg; }
+.film__track > :hover { rotate: 0deg; }
