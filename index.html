@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=bg1">
+<link rel="stylesheet" href="styles.css?v=bg3">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -432,11 +432,17 @@
     const walk = node => [...node.childNodes].forEach(c => {
       if (c.nodeType === 3) {
         const frag = document.createDocumentFragment();
-        [...c.textContent].forEach(ch => {
-          if (ch === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
-          const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch;
-          sp.style.setProperty('--i', n++); sp.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(0) + 'deg');
-          frag.appendChild(sp);
+        // letters sit inside a no-wrap word span, so a line can only break between words
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          [...part].forEach(ch => {
+            const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch;
+            sp.style.setProperty('--i', n++); sp.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(0) + 'deg');
+            w.appendChild(sp);
+          });
+          frag.appendChild(w);
         });
         c.replaceWith(frag);
       } else if (c.nodeType === 1 && c.tagName !== 'IMG') walk(c);

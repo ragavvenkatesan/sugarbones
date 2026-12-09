@@ -409,3 +409,8 @@ main.shake { animation: shake .35s; }
 .book .pill--light { background: var(--bone); color: var(--black); }
 .book .pill--light:hover { background: var(--gold, #ffcf4a); color: var(--black); }
 .book__skull { opacity: .35; }
+
+/* headings: break only between words, never inside one */
+.h2 .w { display: inline-block; white-space: nowrap; }
+.h2, .book__title { overflow-wrap: normal; word-break: normal; hyphens: none; }
+@media (max-width: 420px) { .join__row { flex-wrap: wrap; } .join__row input { flex-basis: 100%; } .join__row .pill { width: 100%; justify-content: center; } }
