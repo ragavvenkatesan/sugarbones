@@ -31,13 +31,19 @@
 
 <main id="top">
 
-<!-- HERO: the band asked to lead with a photo. Three live/press shots, slow drift. -->
+<!-- HERO: latest show (Nov 19, 2026). Full-bleed crossfading photos, slow push-in, live clip inset. -->
 <section class="hero">
-  <div class="reels" aria-hidden="true">
-    <img class="reel" src="img/press2.jpg" alt="" style="object-position:50% 25%">
-    <div class="reel reel--mid"><img src="img/a102.jpg" alt=""><video src="video/v53.mp4" muted loop playsinline preload="auto"></video></div>
-    <img class="reel" src="img/press3.jpg" alt="" style="object-position:40% 50%">
+  <div class="slides" aria-hidden="true">
+    <img class="slide on" src="img/n25.jpg" alt="">
+    <img class="slide" src="img/n85.jpg" alt="">
+    <img class="slide" src="img/n3.jpg" alt="">
+    <img class="slide" src="img/n79.jpg" alt="">
+    <img class="slide" src="img/n91.jpg" alt="">
   </div>
+  <a class="liveclip" href="#videos" aria-label="Watch live clips">
+    <video src="video/v53.mp4" autoplay muted loop playsinline></video>
+    <span><i></i>Live</span>
+  </a>
   <div class="hero__veil"></div>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hero__copy">
@@ -60,7 +66,7 @@
 <!-- MUSIC -->
 <section class="wrap music" id="music">
   <div class="music__art reveal tilt">
-    <img src="img/a42.jpg" alt="Corrin Cruz in a red dress under red light" data-speed=".08">
+    <img src="img/n36.jpg" alt="The singer with an arm raised under red and green light" data-speed=".08">
     <span class="sticker">Out now</span>
   </div>
   <div class="music__body reveal">
@@ -135,10 +141,10 @@
   <div class="head reveal"><h2 class="h2">The <em>bones</em></h2></div>
   <div class="band reveal"><img data-speed=".1" src="img/press1.jpg" alt="Sugar Bones walking down a Seattle alley"></div>
   <ul class="members">
-    <li class="reveal tilt"><img src="img/press2.jpg" alt="" style="object-position:50% 20%"><div><span>Vocals</span><h3>Corrin Cruz</h3><p>“Connected to a real emotion.”</p></div></li>
-    <li class="reveal tilt"><img src="img/press1.jpg" alt="" style="object-position:22% 30%"><div><span>Drums</span><h3>Trevor Sellman</h3><p>“Fun, funky, contagious.”</p></div></li>
-    <li class="reveal tilt"><img src="img/press3.jpg" alt="" style="object-position:30% 40%"><div><span>Guitar</span><h3>Tony Borrego</h3><p>“Fun, likable, SEXY.”</p></div></li>
-    <li class="reveal tilt"><img src="img/press3.jpg" alt="" style="object-position:62% 50%"><div><span>Bass</span><h3>Ragav Venkatesan</h3><p>“Dirty disco.”</p></div></li>
+    <li class="reveal tilt"><img src="img/n38.jpg" alt="" style="object-position:45% 30%"><div><span>Vocals</span><h3>Corrin Cruz</h3><p>“Connected to a real emotion.”</p></div></li>
+    <li class="reveal tilt"><img src="img/n41.jpg" alt="" style="object-position:40% 40%"><div><span>Drums</span><h3>Trevor Sellman</h3><p>“Fun, funky, contagious.”</p></div></li>
+    <li class="reveal tilt"><img src="img/n93.jpg" alt="" style="object-position:50% 30%"><div><span>Guitar</span><h3>Tony Borrego</h3><p>“Fun, likable, SEXY.”</p></div></li>
+    <li class="reveal tilt"><img src="img/n57.jpg" alt="" style="object-position:50% 30%"><div><span>Bass</span><h3>Ragav Venkatesan</h3><p>“Dirty disco.”</p></div></li>
   </ul>
 </section>
 
@@ -149,17 +155,18 @@
     <div class="film__btns"><button type="button" data-dir="-1" aria-label="Previous photos">←</button><button type="button" data-dir="1" aria-label="Next photos">→</button></div>
   </div>
   <div class="film__track" id="film" tabindex="0">
-    <img src="img/press3.jpg" alt="Tony and Ragav playing under a ceiling of vinyl records">
-    <img src="img/a62.jpg" alt="Corrin singing in a skeleton top">
-    <img src="img/a102.jpg" alt="Corrin with a fist in the air under blue lights">
+    <img src="img/n44.jpg" alt="The singer laughing into the mic under green light">
+    <img src="img/n26.jpg" alt="The singer and Ragav on bass under blue light">
     <video src="video/v54.mp4" autoplay muted loop playsinline aria-label="Trevor on drums"></video>
-    <img src="img/press4.jpg" alt="A fan filming Corrin on her phone">
-    <img src="img/a63.jpg" alt="Corrin and the guitarist in a neon blur">
-    <img src="img/a106.jpg" alt="Corrin singing in warm gold light">
-    <img src="img/a111.jpg" alt="Black and white photo of Corrin under stage lights">
+    <img src="img/n32.jpg" alt="The guitarist under a starburst of light">
+    <img src="img/a102.jpg" alt="The singer with a fist in the air">
+    <img src="img/n84.jpg" alt="Ragav on bass under green light">
+    <img src="img/n40.jpg" alt="The singer smiling under a warm spotlight">
     <video src="video/v53.mp4" autoplay muted loop playsinline aria-label="The band on stage"></video>
-    <img src="img/a72.jpg" alt="Corrin mid-song with an arm raised">
-    <img src="img/p16.jpg" alt="The full band on stage under purple curtains">
+    <img src="img/n66.jpg" alt="The band on stage">
+    <img src="img/n10.jpg" alt="The singer and Ragav on stage">
+    <img src="img/press3.jpg" alt="Guitar and bass under a ceiling of vinyl records">
+    <img src="img/n49.jpg" alt="The singer under coloured lights">
   </div>
 </section>
 
@@ -235,8 +242,9 @@
     film.scrollBy({ left: Number(b.dataset.dir) * film.clientWidth * .8, behavior: 'smooth' });
   }));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hv = document.querySelector('.reel--mid video');
-  if (!reduce) setTimeout(() => { hv.play().then(() => hv.parentElement.classList.add('playing')).catch(() => {}); }, 2200);
+  // hero slideshow
+  const slides = [...document.querySelectorAll('.slide')]; let si = 0;
+  if (!reduce) setInterval(() => { slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); }, 5000);
 
   // parallax: anything with data-speed drifts as you scroll; the hero skull spins with scroll
   const par = [...document.querySelectorAll('[data-speed]')];

@@ -67,26 +67,25 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 
 /* HERO */
 .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 110px var(--pad) 90px; }
-.reels { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px; }
-.reel { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; filter: saturate(1.25) contrast(1.08); animation: drift 18s ease-in-out infinite alternate; }
-.reel:nth-child(3) { animation-delay: -9s; }
-@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, -2%); } }
-div.reel { position: relative; overflow: hidden; animation: none; }
-div.reel img, div.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.2s; }
-div.reel img { animation: drift 18s ease-in-out infinite alternate; animation-delay: -4s; }
-div.reel video { opacity: 0; }
-div.reel.playing video { opacity: 1; }
-.blobs { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .55; }
+.slides { position: absolute; inset: 0; overflow: hidden; }
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity 1.6s ease, transform 7s linear; filter: saturate(1.15) contrast(1.06); }
+.slide.on { opacity: 1; transform: scale(1); }
+.liveclip { position: absolute; z-index: 2; right: var(--pad); bottom: 70px; width: clamp(120px, 13vw, 180px); aspect-ratio: 9 / 14; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 2px rgba(246,240,232,.25); transform: rotate(4deg); transition: transform .4s var(--ease); }
+.liveclip:hover { transform: rotate(0) scale(1.05); }
+.liveclip video { width: 100%; height: 100%; object-fit: cover; }
+.liveclip span { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--hot); color: var(--black); font: 900 12px var(--sans); text-transform: uppercase; }
+.liveclip i { width: 7px; height: 7px; border-radius: 50%; background: var(--black); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.blobs { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .35; }
 .blobs i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(80px); animation: float 16s ease-in-out infinite alternate; }
 .blobs i:nth-child(1) { background: var(--purple); left: -14vmax; top: -10vmax; }
 .blobs i:nth-child(2) { background: var(--hot); right: -16vmax; top: 20%; animation-delay: -5s; opacity: .6; }
 .blobs i:nth-child(3) { background: var(--blue); left: 30%; bottom: -26vmax; animation-delay: -10s; opacity: .5; }
 @keyframes float { to { transform: translate(8vmax, -6vmax) scale(1.2); } }
-.reel--mid { transform: translateY(4%); }
 .hero__copy { animation: rise 1.2s var(--ease) both .2s; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.96); } }
 .hero__veil { position: absolute; inset: 0; background:
-  radial-gradient(60% 55% at 50% 50%, rgba(9,7,10,.55), rgba(9,7,10,.15) 70%),
+  radial-gradient(60% 55% at 50% 50%, rgba(9,7,10,.5), rgba(9,7,10,.1) 75%),
   linear-gradient(180deg, rgba(9,7,10,.6) 0%, transparent 25%, transparent 60%, var(--black) 100%); }
 .hero__copy { position: relative; text-align: center; display: grid; justify-items: center; }
 .skull { width: clamp(90px, 11vw, 150px); margin-bottom: -10px; filter: drop-shadow(0 0 30px rgba(60,200,255,.5)) drop-shadow(0 0 60px rgba(255,45,45,.35)); animation: bob 5s ease-in-out infinite; }
@@ -259,10 +258,7 @@ div.reel.playing video { opacity: 1; }
   .show .pill { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 600px) {
-  .reels { grid-template-columns: 1fr; padding: 0; }
-  .reels .reel:not(.reel--mid) { display: none; }
-  .reel { border-radius: 0; }
-  .reel--mid { transform: none; }
+  .liveclip { bottom: 84px; width: 104px; }
   .band { aspect-ratio: 4 / 3; }
   .stats b { font-size: 30px; }
 }
