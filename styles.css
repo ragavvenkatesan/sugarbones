@@ -262,6 +262,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .band { aspect-ratio: 4 / 3; }
   .stats b { font-size: 30px; }
 }
+/* music-video loops are graded flat; push the colour */
+video.pop { filter: saturate(1.8) contrast(1.15) brightness(1.05); }
+
 /* chaos layer */
 .hang { position: absolute; top: 84px; z-index: 3; transform-origin: 50% 0; animation: swing 3.2s ease-in-out infinite; filter: drop-shadow(0 0 24px rgba(255,197,61,.6)); pointer-events: none; }
 .hang--a { left: 5%; width: clamp(60px, 8vw, 110px); }
