@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=nolive">
+<link rel="stylesheet" href="styles.css?v=rot1">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -65,8 +65,8 @@
 
 <!-- MUSIC -->
 <section class="wrap music" id="music">
-  <div class="music__art reveal tilt">
-    <img src="img/s84.jpg" alt="Corrin singing in a skeleton top against a psychedelic light wall" data-speed=".08">
+  <div class="music__art rot reveal tilt">
+    <img class="on" src="img/s84.jpg" alt="Corrin singing in a skeleton top against a psychedelic light wall"><img src="img/q19.jpg" alt="Corrin in a skeleton top under fiery light" loading="lazy" style="object-position:45% 50%"><img src="img/q74.jpg" alt="Corrin belting into the mic" loading="lazy" style="object-position:60% 50%">
     <span class="sticker">Out now</span>
   </div>
   <div class="music__body reveal">
@@ -112,7 +112,7 @@
 
 <!-- ABOUT -->
 <section class="about">
-  <div class="about__img reveal tilt"><img data-speed=".08" src="img/press2.jpg" alt="Corrin Cruz singing in a fuzzy blue hat and red top"></div>
+  <div class="about__img rot reveal tilt"><img class="on" src="img/press2.jpg" alt="Corrin Cruz singing in a fuzzy blue hat and red top"><img src="img/g25.jpg" alt="Corrin in the fuzzy blue hat at BYC" loading="lazy" style="object-position:36% 50%"><img src="img/q12.jpg" alt="Corrin singing at BYC" loading="lazy" style="object-position:40% 50%"></div>
   <div class="about__copy reveal">
     <p class="kicker">Who we are</p>
     <blockquote>“We like to put a sweet, funny twist on the heavy, dark things that happen in our lives.”</blockquote>
@@ -650,7 +650,7 @@
 </script>
 <script>
 /* The bones: crossfade through the full-band photos */
-(() => { const imgs=[...document.querySelectorAll('.band--rotate img')]; if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches) return; let i=0; setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },4500); })();
+(() => { if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('.band--rotate, .rot').forEach((box,n) => { const imgs=[...box.querySelectorAll(':scope > img')]; if(imgs.length<2) return; let i=0; setTimeout(() => setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },4500), n*1500); }); })();
 </script>
 <script>
 /* Gallery: random order on every visit. Official video first, then the clips (shuffled), then the photos (shuffled) */
