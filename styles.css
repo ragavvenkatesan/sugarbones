@@ -262,6 +262,15 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .band { aspect-ratio: 4 / 3; }
   .stats b { font-size: 30px; }
 }
+/* merch */
+.merch__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.merch__grid a { position: relative; display: block; text-decoration: none; color: inherit; background: var(--panel); border-radius: 18px; overflow: hidden; padding-bottom: 16px; }
+.merch__grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.merch__grid a:hover img { transform: scale(1.06) rotate(-1deg); }
+.merch__price { position: absolute; top: 12px; right: 12px; background: var(--gold); color: #09070a; font: 900 15px var(--sans); padding: 6px 12px; border-radius: 999px; transform: rotate(6deg); }
+.merch__name { display: block; padding: 14px 16px 4px; font-weight: 700; font-size: 17px; }
+.merch__buy { display: block; padding: 0 16px; color: var(--hot); font-weight: 500; font-size: 14px; }
+
 /* music-video loops are graded flat; push the colour */
 video.pop { filter: saturate(1.8) contrast(1.15) brightness(1.05); }
 
