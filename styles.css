@@ -314,3 +314,46 @@ main.shake { animation: shake .35s; }
   .reveal { opacity: 1; transform: none; }
 }
 [hidden] { display: none !important; }
+
+/* ---- motion layer ---- */
+:root { --v: 0; }
+.vgrid, .film__track, .merch__grid, .members, .shows { transform: skewY(calc(var(--v) * -2.5deg)); transition: transform .15s linear; }
+.film__track img, .film__track video { transform: rotate(calc(var(--v) * 2deg)); }
+.marquee { transform: rotate(calc(-1.5deg + var(--v) * 1.5deg)); }
+
+/* title letters bounce in */
+.h2 .ch { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(var(--r)) scale(.6); transition: transform .7s cubic-bezier(.3,1.6,.5,1), opacity .4s; transition-delay: calc(var(--i) * 35ms); }
+.head.live .h2 .ch, .reveal.in .h2 .ch { opacity: 1; transform: none; }
+.h2:hover .ch { animation: jiggle .5s ease-in-out; animation-delay: calc(var(--i) * 30ms); }
+@keyframes jiggle { 50% { transform: translateY(-.12em) rotate(var(--r)); } }
+
+/* dancers beside section titles */
+.head { position: relative; }
+.jig { position: absolute; right: 0; top: -70px; width: clamp(54px, 6vw, 84px); opacity: 0; transform: translateY(30px) scale(.4); transition: opacity .4s, transform .6s cubic-bezier(.3,1.7,.5,1); pointer-events: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+.head:has(.pill, .film__btns) .jig { right: clamp(170px, 22vw, 300px); }
+.jig--flip { scale: -1 1; }
+.head.live .jig { opacity: 1; transform: none; }
+
+/* skeleton crew sitting on the marquee */
+.crew { position: relative; z-index: 3; display: flex; justify-content: space-around; align-items: flex-end; height: 0; pointer-events: none; }
+.crew img { height: auto; flex: none; }
+.crew img { width: clamp(46px, 5vw, 70px); transform: translateY(16px) rotate(calc(var(--v) * 12deg)); transform-origin: 50% 100%; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+.crew img:nth-child(2n) { scale: -1 1; }
+@media (max-width: 600px) { .crew img:nth-child(n+4) { display: none; } }
+
+/* scroll progress: a skull rides a hot red line down the right edge */
+.prog { position: fixed; z-index: 55; right: 10px; top: 90px; bottom: 30px; width: 3px; background: rgba(246,240,232,.12); border-radius: 3px; pointer-events: none; --p: 0; }
+.prog i { position: absolute; inset: 0 0 auto; height: calc(var(--p) * 100%); background: linear-gradient(var(--hot), var(--gold)); border-radius: 3px; }
+.prog img { position: absolute; left: 50%; top: calc(var(--p) * 100%); width: 26px; transform: translate(-50%, -50%) rotate(calc(var(--p) * 1080deg)); filter: drop-shadow(0 0 8px rgba(255,45,45,.7)); }
+@media (max-width: 600px) { .prog { right: 4px; } .prog img { width: 20px; } }
+
+/* conga line along the bottom, walks with the scroll */
+.conga { position: fixed; z-index: 54; left: 10px; bottom: -6px; display: flex; gap: 4px; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.conga.on { opacity: .9; }
+.conga img { width: clamp(38px, 4vw, 56px); filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
+.conga img:nth-child(2) { animation-delay: .1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .h2 .ch, .jig { opacity: 1; transform: none; transition: none; }
+  .conga, .prog img { display: none; }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160"><style>
+g,path,circle,ellipse{transform-box:fill-box}
+.b{animation:b .55s ease-in-out infinite;transform-origin:50% 100%}
+.al{animation:al .55s ease-in-out infinite;transform-origin:90% 10%}
+.ar{animation:ar .55s ease-in-out infinite;transform-origin:10% 10%}
+.ll{animation:ll .55s ease-in-out infinite;transform-origin:50% 0}
+.lr{animation:lr .55s ease-in-out infinite;transform-origin:50% 0}
+.h{animation:h .55s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes al{0%,100%{transform:rotate(100deg)}50%{transform:rotate(150deg)}}@keyframes ar{0%,100%{transform:rotate(-100deg)}50%{transform:rotate(-150deg)}}@keyframes ll{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-14deg)}}@keyframes lr{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}@keyframes h{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+</style>
+<g fill="none" stroke="#f6f0e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g class="b">
+<path class="ll" d="M44 98l-6 24 4 24h-8"/><path class="lr" d="M56 98l6 24-4 24h8"/>
+<path d="M50 52v44"/><path d="M38 60h24M37 68h26M38 76h24M40 84h20" stroke-width="3.5"/><path d="M40 96q10 8 20 0" />
+<path class="al" d="M40 56l-14 14-6 18"/><path class="ar" d="M60 56l14 14 6 18"/>
+<g class="h"><path fill="#f6f0e8" stroke="none" d="M50 6c-13 0-21 9-21 20 0 7 3 11 7 13v6c0 2 2 4 4 4h20c2 0 4-2 4-4v-6c4-2 7-6 7-13 0-11-8-20-21-20z"/><ellipse cx="42" cy="27" rx="5.5" ry="6.5" fill="#09070a" stroke="none"/><ellipse cx="58" cy="27" rx="5.5" ry="6.5" fill="#09070a" stroke="none"/><circle cx="43" cy="26" r="1.8" fill="#ffc53d" stroke="none"/><circle cx="59" cy="26" r="1.8" fill="#ffc53d" stroke="none"/><path d="M50 32l-3 5h6z" fill="#09070a" stroke="none"/><path d="M44 42v5M50 42v5M56 42v5" stroke="#09070a" stroke-width="2"/></g>
+</g></g></svg>

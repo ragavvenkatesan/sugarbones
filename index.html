@@ -17,6 +17,8 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="fall" id="fall" aria-hidden="true"></div>
 <div class="score" id="score" aria-live="polite" hidden></div>
+<div class="prog" aria-hidden="true"><i></i><img src="fx/skull.svg" alt=""></div>
+<div class="conga" aria-hidden="true"><img src="fx/dancer2.svg" alt=""><img src="fx/dancer.svg" alt=""><img src="fx/dancer3.svg" alt=""></div>
 
 <header class="nav">
   <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>Sugar Bones</span></a>
@@ -58,6 +60,7 @@
   <a class="scrollcue" href="#music" aria-label="Scroll down"><span></span></a>
 </section>
 
+<div class="crew" aria-hidden="true"><img src="fx/dancer.svg" alt=""><img src="fx/dancer3.svg" alt=""><img src="fx/dancer2.svg" alt=""><img src="fx/dancer.svg" alt=""><img src="fx/dancer3.svg" alt=""></div>
 <div class="marquee" aria-hidden="true"><div class="marquee__track">
   <span>Dirty disco <b>✦</b> Funk rock <b>✦</b> Seattle <b>✦</b> Make Me Bad <b>✦</b> Skeletons in the closet <b>✦</b> A little sugar on top <b>✦</b> Dance floor or bust <b>✦</b>&nbsp;</span>
   <span>Dirty disco <b>✦</b> Funk rock <b>✦</b> Seattle <b>✦</b> Make Me Bad <b>✦</b> Skeletons in the closet <b>✦</b> A little sugar on top <b>✦</b> Dance floor or bust <b>✦</b>&nbsp;</span>
@@ -393,6 +396,61 @@
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); film.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * film.clientWidth * .8, behavior: 'smooth' }); }
   });
 }
+</script>
+<script>
+// motion layer: scroll velocity drives skew, the marquee and the conga line; headings bounce in letter by letter;
+// a dancing skeleton pops up beside every section title; a skull rides the scroll bar.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // split section titles into letters (text nodes only, so the ornament and <em> survive)
+  document.querySelectorAll('.h2').forEach(h => {
+    let n = 0;
+    const walk = node => [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        [...c.textContent].forEach(ch => {
+          if (ch === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
+          const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch;
+          sp.style.setProperty('--i', n++); sp.style.setProperty('--r', (Math.random() * 50 - 25).toFixed(0) + 'deg');
+          frag.appendChild(sp);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && c.tagName !== 'IMG') walk(c);
+    });
+    walk(h);
+  });
+  // a dancer beside each section title
+  const moves = ['dancer', 'dancer3', 'dancer2'];
+  document.querySelectorAll('.head').forEach((hd, i) => {
+    const d = document.createElement('img'); d.src = `fx/${moves[i % 3]}.svg`; d.alt = ''; d.className = 'jig' + (i % 2 ? ' jig--flip' : '');
+    d.style.animationDelay = (i * .13) + 's'; hd.appendChild(d);
+  });
+  const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { threshold: .3 });
+  document.querySelectorAll('.head').forEach(h => watch.observe(h));
+
+  if (reduce) return;
+  const root = document.documentElement, prog = document.querySelector('.prog'), conga = document.querySelector('.conga');
+  const track = document.querySelector('.marquee__track'); track.style.animation = 'none';
+  let last = scrollY, v = 0, x = 0, cx = 0, dir = 1;
+  const tick = () => {
+    const y = scrollY, dy = y - last; last = y;
+    v += (Math.max(-60, Math.min(60, dy)) - v) * .12;               // smoothed velocity
+    root.style.setProperty('--v', (v / 60).toFixed(3));
+    // marquee: steady drift plus a kick from scrolling, reverses when you scroll up
+    x -= 1.1 + v * .45; const w = track.scrollWidth / 2; if (x < -w) x += w; if (x > 0) x -= w;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    // progress skull
+    const max = root.scrollHeight - innerHeight, p = max > 0 ? y / max : 0;
+    prog.style.setProperty('--p', p.toFixed(4));
+    // conga line walks with the scroll and turns around when you scroll back
+    if (Math.abs(dy) > 1) dir = dy > 0 ? 1 : -1;
+    cx += ((p * (innerWidth - 220)) - cx) * .08;
+    conga.style.transform = `translate3d(${cx}px,0,0) scaleX(${dir})`;
+    conga.classList.toggle('on', y > innerHeight * .6 && y < max - 200);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
