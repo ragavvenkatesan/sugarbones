@@ -25,7 +25,7 @@
   <nav class="nav__links">
     <a href="#music">Music</a>
     <a href="#shows">Shows</a>
-    <a href="#videos">Videos</a>
+    <a href="#gallery">Gallery</a>
     <a href="#band">Band</a>
     <a href="#merch">Merch</a>
     <a href="#book">Booking</a>
@@ -40,7 +40,7 @@
   <div class="slides" aria-hidden="true">
     <video class="slide on pop" src="video/hero_mmb.mp4" poster="img/s151.jpg" autoplay muted loop playsinline></video>
   </div>
-  <a class="liveclip" href="#videos" aria-label="Watch live clips">
+  <a class="liveclip" href="#gallery" aria-label="Watch live clips">
     <video src="video/byc_hero.mp4" autoplay muted loop playsinline></video>
     <span><i></i>Live</span>
   </a>
@@ -74,20 +74,20 @@
   </div>
   <div class="music__body reveal">
     <p class="kicker">The album</p>
-    <h2 class="h2"><img class="orn" src="fx/skull.svg" alt=""><em>Make Me</em> Bad</h2>
-    <ol class="tracks">
-      <li><span>End Of The Night</span><em>3:53</em></li>
-      <li><span>I Don&rsquo;t Wanna Talk</span><em>2:58</em></li>
-      <li><span>Leave The Light On</span><em>3:13</em></li>
-      <li><span>Places Not Familiar</span><em>3:39</em></li>
-      <li><span>How I Do</span><em>4:29</em></li>
-      <li><span>Everything You Know</span><em>3:09</em></li>
-      <li><span>I Feel Feelings</span><em>3:25</em></li>
-      <li><span>You Make Me Bad</span><em>3:12</em></li>
-      <li><span>So Confused</span><em>4:08</em></li>
-      <li><span>Love In Threes</span><em>3:35</em></li>
-      <li><span>Pretty Please</span><em>4:02</em></li>
+    <ol class="tracks" id="tracks">
+      <li><a class="track" href="https://open.spotify.com/track/4sqDvXpnSUDoGdYm9tZHtX" data-id="4sqDvXpnSUDoGdYm9tZHtX" target="_blank" rel="noopener"><span>End Of The Night</span><em>3:53</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/6p0u4sQoT53PGu195eobEb" data-id="6p0u4sQoT53PGu195eobEb" target="_blank" rel="noopener"><span>I Don&rsquo;t Wanna Talk</span><em>2:58</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/5iXS0BEaxsSSBaX1dVVFIP" data-id="5iXS0BEaxsSSBaX1dVVFIP" target="_blank" rel="noopener"><span>Leave The Light On</span><em>3:13</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/4QuG8NbqOJZ564ByIDXWFa" data-id="4QuG8NbqOJZ564ByIDXWFa" target="_blank" rel="noopener"><span>Places Not Familiar</span><em>3:39</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/1zRTRDyam7WHYS5yGG2yCw" data-id="1zRTRDyam7WHYS5yGG2yCw" target="_blank" rel="noopener"><span>How I Do</span><em>4:29</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/5aAUKoc65hKQcC3jUz4Qf2" data-id="5aAUKoc65hKQcC3jUz4Qf2" target="_blank" rel="noopener"><span>Everything You Know</span><em>3:09</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/4EKlJaSHQV7DDi7ACtJjEZ" data-id="4EKlJaSHQV7DDi7ACtJjEZ" target="_blank" rel="noopener"><span>I Feel Feelings</span><em>3:25</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/4MUipXlaH62HntUY8MdwuD" data-id="4MUipXlaH62HntUY8MdwuD" target="_blank" rel="noopener"><span>You Make Me Bad</span><em>3:12</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/06cjnmqETh7Rw9dfHoZM9O" data-id="06cjnmqETh7Rw9dfHoZM9O" target="_blank" rel="noopener"><span>So Confused</span><em>4:08</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/0kkO8G9YvCwhuyDP6dpU0U" data-id="0kkO8G9YvCwhuyDP6dpU0U" target="_blank" rel="noopener"><span>Love In Threes</span><em>3:35</em><b class="track__play" aria-hidden="true">▶</b></a></li>
+      <li><a class="track" href="https://open.spotify.com/track/2IqCy0dkzi3KAcxB9lufzf" data-id="2IqCy0dkzi3KAcxB9lufzf" target="_blank" rel="noopener"><span>Pretty Please</span><em>4:02</em><b class="track__play" aria-hidden="true">▶</b></a></li>
     </ol>
+    <div class="player" id="player" hidden></div>
     <div class="platforms">
       <a href="https://open.spotify.com/artist/3uP67662iiripcQgYkw2QE" target="_blank" rel="noopener"><i class="ic ic--spotify"></i>Spotify</a>
       <a href="https://music.apple.com/us/artist/sugar-bones/1697519809" target="_blank" rel="noopener"><i class="ic ic--applemusic"></i>Apple Music</a>
@@ -111,22 +111,6 @@
     </li>
     <li class="show show--more reveal"><p>More 2027 dates soon. <a href="#book">Bring us to your city →</a></p></li>
   </ol>
-</section>
-
-<!-- VIDEOS -->
-<section class="videos" id="videos">
-  <div class="wrap head reveal">
-    <h2 class="h2"><img class="orn" src="fx/skull.svg" alt="">Watch <em>the mess</em></h2>
-  </div>
-  <div class="vgrid">
-    <a class="vfeature reveal" href="https://youtu.be/i5Arf4APizU" target="_blank" rel="noopener">
-      <img src="img/s25.jpg" alt="">
-      <span class="play"><i class="ic ic--youtube"></i></span>
-      <span class="vfeature__cap"><small>Official video</small>You Make Me Bad</span>
-    </a>
-    <video class="vclip reveal" src="video/byc_802.mp4" autoplay muted loop playsinline aria-label="A packed room in front of the band at BYC"></video>
-    <video class="vclip reveal" src="video/byc_1831.mp4" autoplay muted loop playsinline aria-label="Corrin with her arm up over a packed, dancing crowd at BYC"></video>
-  </div>
 </section>
 
 <!-- ABOUT -->
@@ -157,19 +141,26 @@
   </ul>
 </section>
 
-<!-- FILMSTRIP -->
-<section class="film" aria-label="Photos">
+<!-- GALLERY: photos and live loops in one strip; the official video opens in a pop-up player -->
+<section class="film" id="gallery" aria-label="Gallery">
   <div class="wrap head reveal">
-    <h2 class="h2"><img class="orn" src="fx/skull.svg" alt="">Photos</h2>
-    <div class="film__btns"><button type="button" data-dir="-1" aria-label="Previous photos">←</button><button type="button" data-dir="1" aria-label="Next photos">→</button></div>
+    <h2 class="h2"><img class="orn" src="fx/skull.svg" alt=""><em>Gallery</em></h2>
+    <div class="film__btns"><button type="button" data-dir="-1" aria-label="Scroll the gallery back">←</button><button type="button" data-dir="1" aria-label="Scroll the gallery forward">→</button></div>
   </div>
   <div class="film__track" id="film" tabindex="0">
+    <a class="film__vid" href="https://www.youtube.com/watch?v=i5Arf4APizU" target="_blank" rel="noopener" data-yt="i5Arf4APizU" aria-label="Play the official You Make Me Bad video">
+      <video class="pop" src="video/mmb_skel2.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <span class="play"><i class="ic ic--youtube"></i></span>
+      <span class="film__cap"><small>Official video</small>You Make Me Bad</span>
+    </a>
+    <video src="video/byc_1831.mp4" autoplay muted loop playsinline aria-label="Corrin with her arm up over a packed, dancing crowd at BYC"></video>
     <img src="img/s38.jpg" alt="The crowd at Baba Yaga" loading="lazy">
     <img src="img/s36.jpg" alt="Corrin in front of the heart wall" loading="lazy">
     <img src="img/s82.jpg" alt="Corrin dancing in front of the light wall" loading="lazy">
     <video class="pop" src="video/mmb_ragav.mp4" autoplay muted loop playsinline aria-label="Ragav on bass under the disco ball"></video>
     <img src="img/s78.jpg" alt="Corrin singing in front of the fire wall" loading="lazy">
     <img src="img/s44.jpg" alt="Corrin smiling under warm light" loading="lazy">
+    <video src="video/byc_802.mp4" autoplay muted loop playsinline aria-label="A packed room in front of the band at BYC"></video>
     <img src="img/s47.jpg" alt="Trevor on drums" loading="lazy">
     <video class="pop" src="video/mmb_skel1.mp4" autoplay muted loop playsinline aria-label="Corrin in her skeleton suit, singing with her arm in the air"></video>
     <img src="img/s57.jpg" alt="Ragav under red and purple light" loading="lazy">
@@ -191,7 +182,6 @@
     <img src="img/d8.jpg" alt="Skull-print shirt and a grin" loading="lazy">
     <img src="img/d11.jpg" alt="Corrin with painted skeleton hands" loading="lazy">
     <img src="img/s29.jpg" alt="Ragav against a wall of skulls" loading="lazy">
-    <video class="pop" src="video/mmb_skel2.mp4" autoplay muted loop playsinline aria-label="Corrin dancing under the disco ball"></video>
     <img src="img/s107.jpg" alt="Ragav on bass with a crowd behind" loading="lazy">
     <img src="img/s149.jpg" alt="A fan reaching for a rose" loading="lazy">
     <img src="img/s156.jpg" alt="Corrin with a rose at Barboza" loading="lazy">
@@ -269,7 +259,7 @@
   <a class="pill pill--light" href="mailto:booking@sugarbonesband.com">booking@sugarbonesband.com</a>
   <div class="kit">
     <a href="https://youtu.be/i5Arf4APizU" target="_blank" rel="noopener">Live &amp; music video</a>
-    <a href="#videos">Show clips</a>
+    <a href="#gallery">Show clips</a>
     <a href="https://sugarbonesband.com/epk" target="_blank" rel="noopener">Press kit (EPK)</a>
     <a href="#shows">Upcoming shows</a>
   </div>
@@ -461,6 +451,33 @@
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+// songs: click plays the track in a small Spotify player on the page (cmd/ctrl-click still opens Spotify)
+(() => {
+  const list = document.getElementById('tracks'), player = document.getElementById('player');
+  list.addEventListener('click', e => {
+    const a = e.target.closest('a.track'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    list.querySelectorAll('a.track.on').forEach(x => x.classList.remove('on')); a.classList.add('on');
+    player.hidden = false;
+    player.innerHTML = `<iframe title="${a.querySelector('span').textContent} on Spotify" src="https://open.spotify.com/embed/track/${a.dataset.id}?utm_source=generator&theme=0&autoplay=1" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="player__open" href="${a.href}" target="_blank" rel="noopener">Open in Spotify ↗</a>`;
+  });
+  // official video: pop-up player over the page
+  const vc = document.querySelector('.film__vid');
+  const pop = document.createElement('div'); pop.className = 'vpop'; pop.hidden = true;
+  pop.innerHTML = '<div class="vpop__box"><button type="button" class="vpop__x" aria-label="Close video">✕</button><div class="vpop__frame"></div><a class="player__open" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>';
+  document.body.appendChild(pop);
+  const close = () => { pop.hidden = true; pop.querySelector('.vpop__frame').innerHTML = ''; };
+  vc.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    pop.querySelector('.vpop__frame').innerHTML = `<iframe title="You Make Me Bad, official video" src="https://www.youtube-nocookie.com/embed/${vc.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    pop.querySelector('.player__open').href = vc.href; pop.hidden = false;
+  });
+  pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.vpop__x')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
 })();
 </script>
 </body>
