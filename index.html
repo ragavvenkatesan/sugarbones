@@ -313,17 +313,28 @@
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 
-  // easter egg: a few disco balls, hearts, bones and skulls drift down.
-  // Swipe through disco balls and hearts to burst them into confetti; dodge the skulls.
+  // easter egg: disco balls, hearts, roses, guitars, drums, mics, boots, Space Needles, bones and skulls drift down.
+  // Swipe through the goodies to burst them into confetti; dodge the skulls.
   const fall = document.getElementById('fall');
   const score = document.getElementById('score');
-  const kinds = ['disco', 'disco', 'disco', 'heart', 'heart', 'bone', 'skull', 'skull'];
-  const conf = { disco: ['#ffc53d', '#fff6c8', '#3cc8ff', '#8b3dff', '#ff2d2d'], heart: ['#ff2d2d'], bone: ['#f6f0e8'] };
+  // each goodie: points, confetti colours, optional glyph confetti, callout. Skulls are the only bad ones.
+  const kit = {
+    disco:  { p: 2, n: 26, c: ['#ffc53d', '#fff6c8', '#3cc8ff', '#8b3dff', '#ff2d2d'], say: 'disco!' },
+    heart:  { p: 1, n: 16, c: ['#ff2d2d', '#ffc53d'], g: '\u2665', say: 'love it' },
+    rose:   { p: 2, n: 18, c: ['#ff2d2d', '#c4122f', '#2fbf6b'], g: '\u2740', say: 'a rose for you' },
+    guitar: { p: 2, n: 18, c: ['#ffc53d', '#3cc8ff', '#f6f0e8'], g: '\u266a', say: 'shred!' },
+    drum:   { p: 2, n: 18, c: ['#ff2d2d', '#ffc53d', '#f6f0e8'], g: '\u2726', say: 'ba dum tss' },
+    mic:    { p: 2, n: 18, c: ['#c9cdd6', '#ffc53d', '#8b3dff'], g: '\u266b', say: 'mic drop' },
+    boot:   { p: 2, n: 20, c: ['#8b3dff', '#3cc8ff', '#ffc53d', '#ff2d2d'], say: 'boogie!' },
+    needle: { p: 3, n: 26, c: ['#ffc53d', '#ff2d2d', '#f6f0e8', '#3cc8ff'], g: '\u2605', say: 'live from the Space Needle' },
+    bone:   { p: 1, n: 14, c: ['#f6f0e8'], say: 'bone!' },
+  };
+  const kinds = ['disco', 'disco', 'heart', 'rose', 'guitar', 'drum', 'mic', 'boot', 'needle', 'bone', 'skull', 'skull'];
   let pts = 0, combo = 0;
   const drop = () => {
     const k = kinds[Math.random() * kinds.length | 0];
     const el = document.createElement('img'); el.src = `fx/${k}.svg`; el.alt = ''; el.dataset.k = k;
-    el.style.width = ((k === 'bone' ? 40 : 34) + Math.random() * 22) + 'px';
+    el.style.width = ((k === 'bone' || k === 'needle' || k === 'guitar' ? 42 : 34) + Math.random() * 22) + 'px';
     el.style.left = (Math.random() * (innerWidth - 60)) + 'px';
     el.style.top = '-70px';
     el.style.setProperty('--sway', (Math.random() * 160 - 80) + 'px');
@@ -333,12 +344,13 @@
     el.addEventListener('animationend', () => el.remove());
   };
   const burst = (x, y, k) => {
-    const n = k === 'disco' ? 26 : 16;
-    for (let i = 0; i < n; i++) {
+    const o = kit[k];
+    for (let i = 0; i < o.n; i++) {
       const c = document.createElement('i');
-      c.className = 'bit' + (k === 'heart' ? ' bit--heart' : '');
-      const col = conf[k]; c.style.background = col[i % col.length];
-      if (k === 'heart') { c.style.background = 'none'; c.textContent = '\u2665'; c.style.color = i % 3 ? '#ff2d2d' : '#ffc53d'; }
+      const glyph = o.g && i % 2 === 0;
+      c.className = 'bit' + (glyph ? ' bit--heart' : '');
+      const col = o.c[i % o.c.length];
+      if (glyph) { c.style.background = 'none'; c.textContent = o.g; c.style.color = col; } else c.style.background = col;
       const ang = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110;
       c.style.left = x + 'px'; c.style.top = y + 'px';
       c.style.setProperty('--dx', Math.cos(ang) * d + 'px');
@@ -364,8 +376,8 @@
         const m = document.querySelector('main'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
         show('ouch, a skull. Dodge those!', true);
       } else {
-        el.remove(); burst(cx, cy, k); combo++; pts += (k === 'disco' ? 2 : 1) * Math.min(combo, 5);
-        show(combo > 2 ? `combo x${Math.min(combo, 5)}` : (k === 'disco' ? 'disco!' : k === 'heart' ? 'love it' : 'bone!'));
+        el.remove(); burst(cx, cy, k); combo++; pts += kit[k].p * Math.min(combo, 5);
+        show(combo > 2 ? `combo x${Math.min(combo, 5)}` : kit[k].say);
       }
     }
   };
