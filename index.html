@@ -480,12 +480,28 @@
 // songs: click plays the track in a small Spotify player on the page (cmd/ctrl-click still opens Spotify)
 (() => {
   const list = document.getElementById('tracks'), player = document.getElementById('player');
+  // one Spotify player, created up front with the iFrame API, so a single click loads and plays a song
+  const first = list.querySelector('a.track');
+  player.innerHTML = '<div id="spot"></div><a class="player__open" target="_blank" rel="noopener">Open in Spotify ↗</a>';
+  const openLink = player.querySelector('.player__open');
+  let ctrl = null, want = null;
+  window.onSpotifyIframeApiReady = api => {
+    api.createController(document.getElementById('spot'), { uri: 'spotify:track:' + first.dataset.id, width: '100%', height: 152, theme: 'dark' }, c => {
+      ctrl = c;
+      c.addListener('ready', () => { if (want) { c.play(); want = null; } });
+      if (want) { c.loadUri(want); c.play(); }
+    });
+  };
+  const api = document.createElement('script'); api.src = 'https://open.spotify.com/embed/iframe-api/v1'; api.async = true;
+  document.body.appendChild(api);
   list.addEventListener('click', e => {
     const a = e.target.closest('a.track'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     list.querySelectorAll('a.track.on').forEach(x => x.classList.remove('on')); a.classList.add('on');
-    player.hidden = false;
-    player.innerHTML = `<iframe title="${a.querySelector('span').textContent} on Spotify" src="https://open.spotify.com/embed/track/${a.dataset.id}?utm_source=generator&theme=0&autoplay=1" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="player__open" href="${a.href}" target="_blank" rel="noopener">Open in Spotify ↗</a>`;
+    player.hidden = false; openLink.href = a.href;
+    const uri = 'spotify:track:' + a.dataset.id;
+    want = uri;
+    if (ctrl) { ctrl.loadUri(uri); ctrl.play(); }
   });
   // official video: pop-up player over the page
   const vc = document.querySelector('.film__vid');
