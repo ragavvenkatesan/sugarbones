@@ -479,3 +479,8 @@ main.shake { animation: shake .35s; }
 .band--four img:nth-child(odd) { rotate: -1.5deg; } .band--four img:nth-child(even) { rotate: 1.5deg; }
 .band--four img:hover { rotate: 0deg; transform: scale(1.04); }
 @media (max-width: 700px) { .band.band--four { grid-template-columns: 1fr 1fr; } }
+.ic--ytmusic { --i: url(icons/youtubemusic.svg); }
+.ic--amazonmusic { --i: url(icons/amazonmusic.svg); }
+/* Who we are: the Places clip sits a little smaller */
+.about__img { width: 82%; justify-self: center; }
+@media (max-width: 900px) { .about__img { width: 88%; } }
