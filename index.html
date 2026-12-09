@@ -645,8 +645,8 @@
 (() => { if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('.band--rotate, .rot').forEach((box,n) => { const imgs=[...box.querySelectorAll(':scope > img')]; if(imgs.length<2) return; let i=0; if(box.classList.contains('band--rotate')){ imgs.forEach(x=>x.classList.remove('on')); i=Math.floor(Math.random()*imgs.length); imgs[i].classList.add('on'); } setTimeout(() => setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },4500), n*1500); }); })();
 </script>
 <script>
-/* Gallery: random order on every visit. Official video first, then the clips (shuffled), then the photos (shuffled) */
-(() => { const t=document.getElementById('film'); if(!t) return; const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}; const k=[...t.children].filter(e=>!e.classList.contains('film__vid')); const vids=mix(k.filter(e=>e.tagName==='VIDEO')), pics=mix(k.filter(e=>e.tagName!=='VIDEO')); [...vids,...pics].forEach(e=>t.appendChild(e)); })();
+/* Gallery: random order on every visit, with the clips spread through the front (one in every three tiles) */
+(() => { const t=document.getElementById('film'); if(!t) return; const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}; const k=[...t.children].filter(e=>!e.classList.contains('film__vid')); const vids=mix(k.filter(e=>e.tagName==='VIDEO')), pics=mix(k.filter(e=>e.tagName!=='VIDEO')); const out=[]; while(vids.length||pics.length){ if(pics.length) out.push(pics.shift()); if(vids.length) out.push(vids.shift()); if(pics.length) out.push(pics.shift()); } out.forEach(e=>t.appendChild(e)); })();
 </script>
 </body>
 </html>
