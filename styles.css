@@ -459,3 +459,12 @@ main.shake { animation: shake .35s; }
 /* More air between words in the big headings */
 .h2, .book__title { word-spacing: .22em; }
 .h2 .w, .book__title .w { word-spacing: normal; }
+/* BOOKING: whole square photos tiled side by side, so nobody's face gets cropped */
+.book { isolation: isolate; background: var(--black); }
+.book__tiles { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: center; }
+.book__tiles img { flex: none; height: 100%; aspect-ratio: 1; width: auto; object-fit: cover; }
+.book__tiles::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,7,10,.55), rgba(9,7,10,.78)), radial-gradient(70% 110% at 0% 0%, rgba(60,120,255,.35), transparent 60%), radial-gradient(70% 110% at 100% 100%, rgba(139,61,255,.4), transparent 60%); }
+@media (max-width: 700px) {
+  .book__tiles { flex-direction: column; justify-content: center; align-items: stretch; }
+  .book__tiles img { width: 100%; height: auto; }
+}
