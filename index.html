@@ -328,13 +328,14 @@
     boot:   { p: 2, n: 20, c: ['#8b3dff', '#3cc8ff', '#ffc53d', '#ff2d2d'], say: 'boogie!' },
     needle: { p: 3, n: 26, c: ['#ffc53d', '#ff2d2d', '#f6f0e8', '#3cc8ff'], g: '\u2605', say: 'live from the Space Needle' },
     bone:   { p: 1, n: 14, c: ['#f6f0e8'], say: 'bone!' },
+    logo:   { p: 5, n: 34, c: ['#ffc53d', '#fff6c8', '#ff2d2d', '#3cc8ff', '#8b3dff'], g: '\u2605', say: 'SUGAR BONES! +5' },
   };
-  const kinds = ['disco', 'disco', 'heart', 'rose', 'guitar', 'drum', 'mic', 'boot', 'needle', 'bone', 'skull', 'skull'];
+  const kinds = ['disco', 'disco', 'heart', 'rose', 'guitar', 'drum', 'mic', 'boot', 'needle', 'bone', 'logo', 'skull', 'skull'];
   let pts = 0, combo = 0;
   const drop = () => {
     const k = kinds[Math.random() * kinds.length | 0];
-    const el = document.createElement('img'); el.src = `fx/${k}.svg`; el.alt = ''; el.dataset.k = k;
-    el.style.width = ((k === 'bone' || k === 'needle' || k === 'guitar' ? 42 : 34) + Math.random() * 22) + 'px';
+    const el = document.createElement('img'); el.src = k === 'logo' ? 'img/logo.png' : `fx/${k}.svg`; el.alt = ''; el.dataset.k = k;
+    el.style.width = ((k === 'logo' ? 58 : k === 'bone' || k === 'needle' || k === 'guitar' ? 42 : 34) + Math.random() * 22) + 'px';
     el.style.left = (Math.random() * (innerWidth - 60)) + 'px';
     el.style.top = '-70px';
     el.style.setProperty('--sway', (Math.random() * 160 - 80) + 'px');
