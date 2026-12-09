@@ -131,9 +131,12 @@
   <div class="head reveal"><h2 class="h2"><img class="orn" src="fx/skull.svg" alt="">The <em>bones</em></h2></div>
   <div class="band band--rotate reveal" aria-label="Sugar Bones, the band">
     <img class="on" src="img/q3.jpg" alt="Sugar Bones against a yellow mural" style="object-position:50% 25%">
-    <img src="img/q2.jpg" alt="Sugar Bones walking down a Seattle alley" loading="lazy" style="object-position:50% 46%">
-    <img src="img/q84.jpg" alt="Sugar Bones lying on a light-up dance floor" loading="lazy" style="object-position:50% 0%">
-    <img src="img/q5.jpg" alt="Sugar Bones against a painted mural" loading="lazy" style="object-position:50% 12%">
+    <img src="img/q2.jpg" alt="Sugar Bones walking down a Seattle alley" style="object-position:50% 46%">
+    <img src="img/q1.jpg" alt="Sugar Bones walking down a Seattle alley" style="object-position:50% 46%">
+    <img src="img/q0.jpg" alt="Sugar Bones in a Seattle alley" style="object-position:50% 40%">
+    <img src="img/q5.jpg" alt="Sugar Bones against a painted mural" style="object-position:50% 12%">
+    <img src="img/q7.jpg" alt="Sugar Bones against a painted mural" style="object-position:50% 8%">
+    <img src="img/q6.jpg" alt="Sugar Bones against a painted mural" style="object-position:50% 12%">
   </div>
   <ul class="members">
     <li class="reveal tilt"><video src="video/bio_corrin.mp4?v=pnf" poster="img/s62.jpg" autoplay muted loop playsinline aria-label="Corrin in the Places Not Familiar video" style="object-position:62% 30%"></video><div><span>Vocals</span><h3>Corrin Cruz</h3><p>“Connected to a real emotion.”</p></div></li>
@@ -643,7 +646,7 @@
 </script>
 <script>
 /* The bones: crossfade through the full-band photos */
-(() => { if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('.band--rotate, .rot').forEach((box,n) => { const imgs=[...box.querySelectorAll(':scope > img')]; if(imgs.length<2) return; let i=0; setTimeout(() => setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },4500), n*1500); }); })();
+(() => { if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; document.querySelectorAll('.band--rotate, .rot').forEach((box,n) => { const imgs=[...box.querySelectorAll(':scope > img')]; if(imgs.length<2) return; let i=0; if(box.classList.contains('band--rotate')){ imgs.forEach(x=>x.classList.remove('on')); i=Math.floor(Math.random()*imgs.length); imgs[i].classList.add('on'); } setTimeout(() => setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },4500), n*1500); }); })();
 </script>
 <script>
 /* Gallery: random order on every visit. Official video first, then the clips (shuffled), then the photos (shuffled) */
