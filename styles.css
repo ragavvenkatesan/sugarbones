@@ -472,3 +472,4 @@ main.shake { animation: shake .35s; }
 .rot > img:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
 .rot > img.on:not(:first-child) { opacity: 1; }
 .about__img.rot { position: relative; }
+.about__img video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 40%; }
