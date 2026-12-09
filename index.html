@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=about2">
+<link rel="stylesheet" href="styles.css?v=ws2">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -153,11 +153,6 @@
     <div class="film__btns"><button type="button" data-dir="-1" aria-label="Scroll the gallery back">←</button><button type="button" data-dir="1" aria-label="Scroll the gallery forward">→</button></div>
   </div>
   <div class="film__track" id="film" tabindex="0">
-    <a class="film__vid wide" href="https://www.youtube.com/watch?v=i5Arf4APizU" target="_blank" rel="noopener" data-yt="i5Arf4APizU" aria-label="Play the official You Make Me Bad video">
-      <video class="pop" src="video/mmb_corrin.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
-      <span class="play"><i class="ic ic--youtube"></i></span>
-      <span class="film__cap"><small>Official video</small>You Make Me Bad</span>
-    </a>
     <img src="img/q15.jpg" alt="Corrin pointing over the crowd in yellow plaid" loading="lazy">
     <img src="img/q21.jpg" alt="Corrin in a skeleton top under neon light" loading="lazy">
     <img src="img/q29.jpg" alt="Corrin in white with painted skeleton hands" loading="lazy">
@@ -635,7 +630,7 @@
   pop.innerHTML = '<div class="vpop__box"><button type="button" class="vpop__x" aria-label="Close video">✕</button><div class="vpop__frame"></div><a class="player__open" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>';
   document.body.appendChild(pop);
   const close = () => { pop.hidden = true; pop.querySelector('.vpop__frame').innerHTML = ''; };
-  vc.addEventListener('click', e => {
+  vc && vc.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     pop.querySelector('.vpop__frame').innerHTML = `<iframe title="You Make Me Bad, official video" src="https://www.youtube-nocookie.com/embed/${vc.dataset.yt}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;

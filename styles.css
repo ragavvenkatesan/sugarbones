@@ -457,7 +457,7 @@ main.shake { animation: shake .35s; }
 .film__track > :nth-child(even) { rotate: 1.2deg; }
 .film__track > :hover { rotate: 0deg; }
 /* More air between words in the big headings */
-.h2, .book__title { word-spacing: .22em; }
+.h2, .book__title { word-spacing: .5em; }
 .h2 .w, .book__title .w { word-spacing: normal; }
 /* BOOKING: whole square photos tiled side by side, so nobody's face gets cropped */
 .book { isolation: isolate; background: var(--black); }
