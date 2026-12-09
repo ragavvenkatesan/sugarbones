@@ -127,7 +127,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .sticker { position: absolute; top: 20px; right: 20px; width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--black); font: 900 15px var(--sans); text-transform: uppercase; transform: rotate(12deg); animation: spin 14s linear infinite; }
 @keyframes spin { to { transform: rotate(372deg); } }
 .tracks { list-style: none; padding: 0; margin: 28px 0; counter-reset: t; }
-.tracks li { counter-increment: t; display: flex; align-items: baseline; gap: 18px; padding: 15px 4px; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 19px; transition: padding .25s var(--ease), color .25s; }
+.tracks li { counter-increment: t; display: flex; align-items: baseline; gap: 18px; padding: 10px 4px; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 17px; transition: padding .25s var(--ease), color .25s; }
 .tracks li::before { content: counter(t, decimal-leading-zero); font-size: 13px; color: var(--dim); }
 .tracks li:hover { padding-left: 14px; color: var(--hot); }
 .tracks em { margin-left: auto; font: 500 14px var(--sans); color: var(--dim); }
