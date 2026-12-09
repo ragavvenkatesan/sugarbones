@@ -496,3 +496,4 @@ main.shake { animation: shake .35s; }
 .bgsec::before { translate: 0 var(--by, 0px); scale: 1 1.18; }
 section { overflow-x: clip; }
 html, body { overflow-x: clip; }
+.film__track.auto { scroll-snap-type: none; scroll-behavior: auto; }

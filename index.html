@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=depth2">
+<link rel="stylesheet" href="styles.css?v=auto1">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -686,6 +686,32 @@
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// gallery auto-scroll: drifts slowly while on screen; any hover, touch, wheel, key or arrow click pauses it for a few seconds
+(() => {
+  const t = document.getElementById('film'); if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const speed = innerWidth < 700 ? 34 : 48; // px per second
+  let seen = false, hover = false, holdUntil = 0, pos = t.scrollLeft, last = 0, rewinding = false;
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .25 }).observe(t);
+  const hold = (ms = 3500) => { holdUntil = performance.now() + ms; t.classList.remove('auto'); };
+  t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  t.addEventListener('pointerleave', () => { hover = false; hold(1200); });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(ev => t.addEventListener(ev, () => hold(), { passive: true }));
+  document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => hold(5000)));
+  const step = now => {
+    const dt = last ? Math.min(now - last, 100) / 1000 : 0; last = now;
+    const max = t.scrollWidth - t.clientWidth;
+    if (seen && !hover && now > holdUntil && !rewinding && !document.hidden && max > 0) {
+      if (!t.classList.contains('auto')) { t.classList.add('auto'); pos = t.scrollLeft; }
+      pos += speed * dt;
+      if (pos >= max - 1) { rewinding = true; t.classList.remove('auto'); t.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { rewinding = false; pos = 0; }, 1600); }
+      else t.scrollLeft = pos;
+    } else if (!rewinding) pos = t.scrollLeft;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 })();
 </script>
 </body>
