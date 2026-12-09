@@ -661,5 +661,9 @@
 /* The bones: crossfade through the full-band photos */
 (() => { const imgs=[...document.querySelectorAll('.band--rotate img')]; if(imgs.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches) return; let i=0; setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); },4500); })();
 </script>
+<script>
+/* Gallery: random order on every visit (the official video tile stays first) */
+(() => { const t=document.getElementById('film'); if(!t) return; const k=[...t.children].filter(e=>!e.classList.contains('film__vid')); for(let i=k.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[k[i],k[j]]=[k[j],k[i]];} k.forEach(e=>t.appendChild(e)); })();
+</script>
 </body>
 </html>
