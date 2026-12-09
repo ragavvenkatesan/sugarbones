@@ -269,13 +269,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @media (min-width: 1000px) { .hero { padding-right: calc(var(--pad) + 22vw); } .liveclip { bottom: 50%; transform: translateY(50%) rotate(3deg); } .liveclip:hover { transform: translateY(50%) rotate(0) scale(1.03); } }
 
 /* merch */
-.merch__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
-.merch__grid a { position: relative; display: block; text-decoration: none; color: inherit; background: var(--panel); border-radius: 18px; overflow: hidden; padding-bottom: 16px; }
+.merch__grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.merch .head { margin-bottom: 22px; }
+.merch__grid { grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 1000px) { .merch__grid { grid-template-columns: repeat(8, 1fr); } }
+@media (max-width: 520px) { .merch__grid { grid-template-columns: repeat(2, 1fr); } }
+.merch__grid a { position: relative; display: block; text-decoration: none; color: inherit; background: var(--panel); border-radius: 14px; overflow: hidden; padding-bottom: 12px; }
 .merch__grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .6s var(--ease); }
 .merch__grid a:hover img { transform: scale(1.06) rotate(-1deg); }
-.merch__price { position: absolute; top: 12px; right: 12px; background: var(--gold); color: #09070a; font: 900 15px var(--sans); padding: 6px 12px; border-radius: 999px; transform: rotate(6deg); }
-.merch__name { display: block; padding: 14px 16px 4px; font-weight: 700; font-size: 17px; }
-.merch__buy { display: block; padding: 0 16px; color: var(--hot); font-weight: 500; font-size: 14px; }
+.merch__price { position: absolute; top: 8px; right: 8px; background: var(--gold); color: #09070a; font: 900 13px var(--sans); padding: 4px 10px; border-radius: 999px; transform: rotate(6deg); }
+.merch__name { display: block; padding: 10px 12px 2px; font-weight: 700; font-size: 14px; line-height: 1.2; }
+.merch__buy { display: block; padding: 0 12px; color: var(--hot); font-weight: 500; font-size: 13px; }
 
 /* music-video loops are graded flat; push the colour */
 video.pop { filter: saturate(1.8) contrast(1.15) brightness(1.05); }
