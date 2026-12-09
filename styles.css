@@ -261,7 +261,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .show .pill { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 600px) {
-  .liveclip { bottom: 84px; width: 104px; }
+  .liveclip { display: none; }
   .band { aspect-ratio: 4 / 3; }
   .stats b { font-size: 30px; }
 }
@@ -395,3 +395,4 @@ main.shake { animation: shake .35s; }
 .vpop__frame { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
 .vpop__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .vpop__x { position: absolute; right: 0; top: -46px; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: none; color: var(--bone); font-size: 16px; cursor: pointer; }
+@media (max-width: 999px) { .liveclip { display: none; } }
