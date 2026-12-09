@@ -484,3 +484,7 @@ main.shake { animation: shake .35s; }
 /* Who we are: the Places clip sits a little smaller */
 .about__img { width: 82%; justify-self: center; }
 @media (max-width: 900px) { .about__img { width: 88%; } }
+/* SONGS: inline 30-second clips, with a thin progress line under the playing track */
+.track { position: relative; }
+.track.on::after { content: ""; position: absolute; left: 14px; right: 4px; bottom: 2px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--hot) var(--p, 0%), rgba(255,255,255,.12) var(--p, 0%)); }
+.track.on.paused .track__play { animation: none; }
