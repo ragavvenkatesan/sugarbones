@@ -42,8 +42,8 @@
     <video class="slide on pop" src="video/hero_mmb.mp4" poster="img/s151.jpg" autoplay muted loop playsinline></video>
   </div>
   <div class="hero__veil"></div>
-  <img class="hang hang--a" src="fx/disco.svg" alt="" aria-hidden="true">
-  <img class="hang hang--b" src="fx/disco.svg" alt="" aria-hidden="true">
+  <img class="hang hang--a" src="fx/spider.svg" alt="" aria-hidden="true">
+  <img class="hang hang--b" src="fx/spider.svg" alt="" aria-hidden="true">
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hero__copy">
     <img class="skull" src="img/logo.png" alt="Sugar Bones logo: a cracked skull holding a gold disco ball, with Sugar Bones in gold script">
@@ -447,29 +447,30 @@
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
 
-  // easter egg: disco balls, hearts, roses, guitars, drums, mics, boots, Space Needles, bones and skulls drift down.
+  // easter egg: broken hearts, teardrops, coffins, bats, candles, moons, spiders, black roses, daggers, bones and skulls drift down.
   // Swipe through the goodies to burst them into confetti; dodge the skulls.
   const fall = document.getElementById('fall');
   const score = document.getElementById('score');
   // each goodie: points, confetti colours, optional glyph confetti, callout. Skulls are the only bad ones.
   const kit = {
-    disco:  { p: 2, n: 26, c: ['#ffc53d', '#fff6c8', '#3cc8ff', '#8b3dff', '#ff2d2d'], say: 'disco!' },
-    heart:  { p: 1, n: 16, c: ['#ff2d2d', '#ffc53d'], g: '\u2665', say: 'love it' },
-    rose:   { p: 2, n: 18, c: ['#ff2d2d', '#c4122f', '#2fbf6b'], g: '\u2740', say: 'a rose for you' },
-    guitar: { p: 2, n: 18, c: ['#ffc53d', '#3cc8ff', '#f6f0e8'], g: '\u266a', say: 'shred!' },
-    drum:   { p: 2, n: 18, c: ['#ff2d2d', '#ffc53d', '#f6f0e8'], g: '\u2726', say: 'ba dum tss' },
-    mic:    { p: 2, n: 18, c: ['#c9cdd6', '#ffc53d', '#8b3dff'], g: '\u266b', say: 'mic drop' },
-    boot:   { p: 2, n: 20, c: ['#8b3dff', '#3cc8ff', '#ffc53d', '#ff2d2d'], say: 'boogie!' },
-    needle: { p: 3, n: 26, c: ['#ffc53d', '#ff2d2d', '#f6f0e8', '#3cc8ff'], g: '\u2605', say: 'live from the Space Needle' },
-    bone:   { p: 1, n: 14, c: ['#f6f0e8'], say: 'bone!' },
-    logo:   { p: 5, n: 34, c: ['#ffc53d', '#fff6c8', '#ff2d2d', '#3cc8ff', '#8b3dff'], g: '\u2605', say: 'SUGAR BONES! +5' },
+    brokenheart: { p: 2, n: 18, c: ['#c4122f', '#8e0d22', '#ff7a8a'], g: '\u2661', say: 'heartbreaker' },
+    tear:        { p: 1, n: 16, c: ['#9fe3ff', '#2a5bd7', '#e8f8ff'], g: '\u2022', say: 'cry baby' },
+    coffin:      { p: 3, n: 22, c: ['#3a2731', '#a78bfa', '#ffc53d'], g: '\u271d', say: 'rest in funk' },
+    bat:         { p: 2, n: 18, c: ['#2a1f30', '#a78bfa', '#ff2d2d'], say: 'night shift' },
+    candle:      { p: 2, n: 18, c: ['#ffc53d', '#fff6c8', '#f1e6dc'], g: '\u2726', say: 'light it up' },
+    moon:        { p: 2, n: 20, c: ['#e9e4f2', '#8b3dff', '#bdb3cf'], g: '\u263e', say: 'moonstruck' },
+    spider:      { p: 2, n: 16, c: ['#7d6a8f', '#a78bfa', '#c4122f'], say: 'caught in the web' },
+    blackrose:   { p: 2, n: 18, c: ['#4a0f20', '#a8283f', '#1f5c39'], g: '\u2740', say: 'a black rose for you' },
+    dagger:      { p: 3, n: 22, c: ['#d9dde6', '#c4122f', '#ffc53d'], g: '\u2020', say: 'straight to the heart' },
+    bone:        { p: 1, n: 14, c: ['#f6f0e8'], say: 'bone!' },
+    logo:        { p: 5, n: 34, c: ['#ffc53d', '#c4122f', '#8b3dff', '#f6f0e8'], g: '\u2605', say: 'SUGAR BONES! +5' },
   };
-  const kinds = ['disco', 'disco', 'heart', 'rose', 'guitar', 'drum', 'mic', 'boot', 'needle', 'bone', 'logo', 'skull', 'skull'];
+  const kinds = ['brokenheart', 'brokenheart', 'tear', 'tear', 'coffin', 'bat', 'bat', 'candle', 'moon', 'spider', 'blackrose', 'dagger', 'bone', 'logo', 'skull', 'skull'];
   let pts = 0, combo = 0;
   const drop = () => {
     const k = kinds[Math.random() * kinds.length | 0];
     const el = document.createElement('img'); el.src = k === 'logo' ? 'img/logo.png' : `fx/${k}.svg`; el.alt = ''; el.dataset.k = k;
-    el.style.width = ((k === 'logo' ? 58 : k === 'bone' || k === 'needle' || k === 'guitar' ? 42 : 34) + Math.random() * 22) + 'px';
+    el.style.width = ((k === 'logo' ? 58 : k === 'bone' || k === 'dagger' || k === 'coffin' || k === 'candle' ? 42 : 34) + Math.random() * 22) + 'px';
     el.style.left = (Math.random() * (innerWidth - 60)) + 'px';
     el.style.top = '-70px';
     el.style.setProperty('--sway', (Math.random() * 160 - 80) + 'px');
@@ -645,7 +646,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const small = innerWidth < 700, k = small ? .55 : 1;
   const words = ['FUNK', 'DISCO', 'ROCK', 'BONES', 'SOUL', 'DANCE', 'SWEAT', 'BOOGIE', 'SEATTLE'];
-  const fx = ['skull', 'bone', 'disco', 'heart', 'mic', 'rose', 'drum', 'needle', 'boot', 'guitar'];
+  const fx = ['brokenheart', 'bat', 'tear', 'coffin', 'moon', 'spider', 'blackrose', 'dagger', 'candle', 'skull', 'bone'];
   const items = [];
   const add = (el, o) => items.push(Object.assign({ el, y: 0, x: 0, r: 0 }, o));
   const secs = [...document.querySelectorAll('main > section, body > section')].filter(x => !x.classList.contains('hero'));
