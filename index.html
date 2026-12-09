@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sugar Bones · Seattle funk, disco &amp; rock</title>
-<meta name="claude:search" content="A band website design: a black, neon-pink and electric-blue one-pager with looping live video panels, a disco-ball skull logo, big italic serif and heavy sans type, a shows list, music links with platform icons, a scrolling photo filmstrip, band lineup, press highlights and a booking section. Like an official band homepage or EPK.">
+<meta name="claude:search" content="A band website design: a black, red, gold and electric-blue one-pager with looping live video panels, a gold disco-ball skull logo with script wordmark, big italic serif and heavy sans type, a shows list, music links with platform icons, a scrolling photo filmstrip, band lineup, press highlights and a booking section. Like an official band homepage or EPK.">
 <meta name="description" content="Sugar Bones is a Seattle band putting a sweet, funny twist on heavy, dark things. Funk rhythms, disco-tinged rock and story-driven vocals.">
 <link rel="artifact-thumbnail" href="img/press1.jpg">
 <link rel="icon" href="img/logo.png">
@@ -39,6 +39,7 @@
     <img class="slide" src="img/n3.jpg" alt="">
     <img class="slide" src="img/n79.jpg" alt="">
     <img class="slide" src="img/n91.jpg" alt="">
+    <img class="slide" src="img/c80.jpg" alt="">
   </div>
   <a class="liveclip" href="#videos" aria-label="Watch live clips">
     <video src="video/v53.mp4" autoplay muted loop playsinline></video>
@@ -47,7 +48,7 @@
   <div class="hero__veil"></div>
   <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hero__copy">
-    <img class="skull" src="img/logo.png" alt="Sugar Bones logo: a skull wearing a disco ball">
+    <img class="skull" src="img/logo.png" alt="Sugar Bones logo: a cracked skull holding a gold disco ball, with Sugar Bones in gold script">
     <h1 class="title"><span class="title__a">Sugar</span><span class="title__b">Bones</span></h1>
     <p class="hero__tag">Dirty disco and funk rock from Seattle. Skeletons in the closet, with a little sugar on top.</p>
     <div class="hero__ctas">
@@ -155,7 +156,10 @@
     <div class="film__btns"><button type="button" data-dir="-1" aria-label="Previous photos">←</button><button type="button" data-dir="1" aria-label="Next photos">→</button></div>
   </div>
   <div class="film__track" id="film" tabindex="0">
+    <img src="img/k521.jpg" alt="The crowd packed in front of the stage">
+    <img src="img/c80.jpg" alt="Fans in silhouette under green stage light">
     <img src="img/n44.jpg" alt="The singer laughing into the mic under green light">
+    <img src="img/k7.jpg" alt="Tony on guitar and the singer kneeling at the edge of the stage">
     <img src="img/n26.jpg" alt="The singer and Ragav on bass under blue light">
     <video src="video/v54.mp4" autoplay muted loop playsinline aria-label="Trevor on drums"></video>
     <img src="img/n32.jpg" alt="The guitarist under a starburst of light">
@@ -246,14 +250,14 @@
   const slides = [...document.querySelectorAll('.slide')]; let si = 0;
   if (!reduce) setInterval(() => { slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); }, 5000);
 
-  // parallax: anything with data-speed drifts as you scroll; the hero skull spins with scroll
+  // parallax: anything with data-speed drifts as you scroll; the hero logo just bobs
   const par = [...document.querySelectorAll('[data-speed]')];
   const skull = document.querySelector('.skull');
   let ticking = false;
   const frame = () => {
     const y = scrollY;
     par.forEach(el => { const r = el.getBoundingClientRect(); const c = r.top + r.height / 2 - innerHeight / 2; el.style.transform = `translate3d(0, ${(-c * el.dataset.speed).toFixed(1)}px, 0)`; });
-    skull.style.rotate = `${(y * .15).toFixed(1)}deg`;
+    // logo no longer spins: it carries the wordmark
     ticking = false;
   };
   if (!reduce) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
