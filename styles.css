@@ -488,3 +488,11 @@ main.shake { animation: shake .35s; }
 .track { position: relative; }
 .track.on::after { content: ""; position: absolute; left: 14px; right: 4px; bottom: 2px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--hot) var(--p, 0%), rgba(255,255,255,.12) var(--p, 0%)); }
 .track.on.paused .track__play { animation: none; }
+/* DEPTH LAYERS (scroll parallax) */
+.ghost { position: absolute; z-index: -1; left: 50%; margin-left: -50vw; width: 100vw; text-align: center; white-space: nowrap; pointer-events: none;
+  font: 900 clamp(110px, 22vw, 340px)/.8 var(--display, var(--sans)); letter-spacing: -.04em; color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245,238,230,.09); will-change: translate; }
+.flyer { position: absolute; z-index: 3; pointer-events: none; opacity: .9; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); will-change: translate, rotate; }
+.bgsec::before { translate: 0 var(--by, 0px); scale: 1 1.18; }
+section { overflow-x: clip; }
+html, body { overflow-x: clip; }

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=clip1">
+<link rel="stylesheet" href="styles.css?v=depth2">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -636,6 +636,56 @@
   const out=[]; const take=pool=>{ const a=out[out.length-1], b=out[out.length-2]; let bi=0, bv=-1; for(let i=0;i<Math.min(pool.length,14);i++){ const v=Math.min(d(pool[i],a), d(pool[i],b)*1.25); if(v>bv){bv=v;bi=i;} } out.push(pool.splice(bi,1)[0]); };
   while(vids.length||pics.length){ if(pics.length) take(pics); if(vids.length) take(vids); if(pics.length) take(pics); }
   out.forEach(e=>t.appendChild(e)); })();
+</script>
+<script>
+// depth layers: as you scroll, each section moves in four planes at different speeds:
+// far = section photo backdrop, back = giant outlined words sliding sideways,
+// middle = titles and photos drifting against each other, front = stickers flying past.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const small = innerWidth < 700, k = small ? .55 : 1;
+  const words = ['FUNK', 'DISCO', 'ROCK', 'BONES', 'SOUL', 'DANCE', 'SWEAT', 'BOOGIE', 'SEATTLE'];
+  const fx = ['skull', 'bone', 'disco', 'heart', 'mic', 'rose', 'drum', 'needle', 'boot', 'guitar'];
+  const items = [];
+  const add = (el, o) => items.push(Object.assign({ el, y: 0, x: 0, r: 0 }, o));
+  const secs = [...document.querySelectorAll('main > section, body > section')].filter(x => !x.classList.contains('hero'));
+  secs.forEach((sec, i) => {
+    if (getComputedStyle(sec).position === 'static') sec.style.position = 'relative';
+    // back plane: a giant outlined word behind the section
+    const g = document.createElement('div'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true');
+    g.textContent = words[i % words.length]; g.style.top = (i % 2 ? 58 : 8) + '%';
+    sec.prepend(g); add(g, { x: (i % 2 ? 1 : -1) * .45, y: .12 });
+    // far plane: the section's photo backdrop
+    if (sec.classList.contains('bgsec')) add(sec, { by: -.18 });
+    // front plane: two stickers that fly past faster than the page
+    for (let j = 0; j < (small ? 1 : 2); j++) {
+      const f = document.createElement('img'); f.src = `fx/${fx[(i * 2 + j) % fx.length]}.svg`; f.alt = ''; f.className = 'flyer';
+      f.style.left = (j ? 82 + Math.random() * 10 : 2 + Math.random() * 10) + '%'; f.style.top = (15 + Math.random() * 60) + '%';
+      f.style.width = (34 + Math.random() * 30) + 'px';
+      sec.appendChild(f); add(f, { y: -(.35 + Math.random() * .3), r: (Math.random() - .5) * .25 });
+    }
+  });
+  // middle plane: titles drift slower than the photos around them; neighbouring photos drift opposite ways
+  document.querySelectorAll('.head').forEach(h => add(h, { y: .07 }));
+  document.querySelectorAll('.about__img, .about blockquote, .about__text').forEach((el, n) => add(el, { y: n ? -.06 : .1 }));
+  document.querySelectorAll('.band--four img').forEach((el, n) => add(el, { y: n % 2 ? .1 : -.06 }));
+  document.querySelectorAll('.members > li').forEach((el, n) => add(el, { y: [.04, -.05, .08, -.03][n % 4] }));
+  document.querySelectorAll('.merch .card, .merch li, .shows li, .epk .card').forEach((el, n) => add(el, { y: n % 2 ? .05 : -.03 }));
+  document.querySelectorAll('.book__row').forEach((el, n) => add(el, { x: n % 2 ? -.12 : .12 }));
+  const frame = () => {
+    const h = innerHeight;
+    for (const it of items) {
+      const r = (it.box || it.el).getBoundingClientRect();
+      if (r.bottom < -400 || r.top > h + 400) continue;
+      const c = (r.top + r.height / 2 - h / 2) * k;
+      if (it.by) { it.el.style.setProperty('--by', (c * it.by).toFixed(1) + 'px'); continue; }
+      it.el.style.translate = `${(c * it.x).toFixed(1)}px ${(-c * it.y).toFixed(1)}px`;
+      if (it.r) it.el.style.rotate = (c * it.r).toFixed(1) + 'deg';
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
